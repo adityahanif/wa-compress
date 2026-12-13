@@ -1,6 +1,9 @@
 name: Build APK
 on: [push, workflow_dispatch]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,11 +20,17 @@ jobs:
         run: |
           set -o pipefail
           gradle assembleRelease 2>&1 | tee build.log
-      - uses: actions/upload-artifact@v7
+      - name: Publish build log
         if: always()
-        with:
-          name: build-log
-          path: build.log
+        run: |
+          mkdir -p ci-log
+          tail -c 200000 build.log > ci-log/build.log
+          git config user.name "ci"
+          git config user.email "ci@localhost"
+          git checkout -B ci-log
+          git add -f ci-log/build.log
+          git commit -m "ci build log" || true
+          git push -f origin ci-log
       - uses: actions/upload-artifact@v7
         with:
           name: WA Compress-apk
