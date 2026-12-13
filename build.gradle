@@ -1,11 +1,11 @@
 plugins { id 'com.android.application' version '8.7.3' }
 
 android {
-    namespace 'id.kompres.wa'
+    namespace 'id.compress.wa'
     compileSdk 35
     defaultConfig {
-        applicationId 'id.kompres.wa'
-        minSdk 29      // Android 10+: simpan ke galeri tanpa izin storage
+        applicationId 'id.compress.wa'
+        minSdk 29      // Android 10+: save to the gallery without storage permission
         targetSdk 34
         versionCode 1
         versionName '1.0'
@@ -15,7 +15,7 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
-            signingConfig signingConfigs.debug   // biar APK langsung bisa dipasang
+            signingConfig signingConfigs.debug   // so the APK can be installed right away
         }
     }
     compileOptions {

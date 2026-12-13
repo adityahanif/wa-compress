@@ -12,7 +12,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Bisa dipanggil dari menu "Bagikan" di Galeri -->
+            <!-- Can be invoked from the Gallery's "Share" menu -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />

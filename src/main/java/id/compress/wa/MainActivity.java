@@ -1,4 +1,4 @@
-package id.kompres.wa;
+package id.compress.wa;
 
 import android.app.Activity;
 import android.content.ContentValues;
@@ -39,8 +39,8 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Re-encode video ke format yang hampir sama dengan hasil kompresi status WhatsApp
- * (720p, 30fps, H.264 ~3 Mbps, SDR), supaya WA tidak perlu mengompres terlalu keras lagi.
+ * Re-encode the video into a format close to what WhatsApp status compression produces
+ * (720p, 30fps, H.264 ~3 Mbps, SDR), so WA no longer has to compress it so hard.
  */
 public class MainActivity extends Activity {
     private static final int PICK = 1;
@@ -66,7 +66,7 @@ public class MainActivity extends Activity {
         root.setPadding(p, p, p, p);
 
         pick = new Button(this);
-        pick.setText("Pilih video");
+        pick.setText("Pick video");
         pick.setOnClickListener(v -> startActivityForResult(
                 new Intent(Intent.ACTION_GET_CONTENT).setType("video/*"), PICK));
 
@@ -74,16 +74,16 @@ public class MainActivity extends Activity {
         bar.setMax(100);
 
         status = new TextView(this);
-        status.setText("Pilih video untuk dikompres (720p, 30fps, siap status WA).");
+        status.setText("Pick a video to compress (720p, 30fps, ready for WA status).");
         status.setPadding(0, p / 2, 0, p / 2);
 
         share = new Button(this);
-        share.setText("Bagikan ke WhatsApp");
+        share.setText("Share to WhatsApp");
         share.setEnabled(false);
         share.setOnClickListener(v -> startActivity(Intent.createChooser(
                 new Intent(Intent.ACTION_SEND).setType("video/mp4")
                         .putExtra(Intent.EXTRA_STREAM, saved)
-                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "Bagikan ke")));
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "Share to")));
 
         root.addView(pick);
         root.addView(bar);
@@ -111,20 +111,20 @@ public class MainActivity extends Activity {
         pick.setEnabled(false);
         share.setEnabled(false);
         bar.setProgress(0);
-        status.setText("Mengompres…");
+        status.setText("Compressing…");
 
         List<Effect> fx = new ArrayList<>();
         fx.add(FrameDropEffect.createDefaultFrameDropEffect(FPS));
-        if (shortSide(src) > SHORT_SIDE) fx.add(Presentation.createForShortSide(SHORT_SIDE)); // jangan upscale
+        if (shortSide(src) > SHORT_SIDE) fx.add(Presentation.createForShortSide(SHORT_SIDE)); // never upscale
 
         EditedMediaItem item = new EditedMediaItem.Builder(MediaItem.fromUri(src))
                 .setEffects(new Effects(Collections.emptyList(), fx))
                 .build();
         Composition comp = new Composition.Builder(new EditedMediaItemSequence(item))
-                .setHdrMode(Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL) // HDR bikin pucat di WA
+                .setHdrMode(Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL) // HDR looks washed out on WA
                 .build();
 
-        out = new File(getCacheDir(), "kompres.mp4");
+        out = new File(getCacheDir(), "compress.mp4");
         out.delete();
         transformer = new Transformer.Builder(this)
                 .setVideoMimeType(MimeTypes.VIDEO_H264)
@@ -141,7 +141,7 @@ public class MainActivity extends Activity {
 
                     @Override
                     public void onError(Composition c, ExportResult r, ExportException e) {
-                        done("Gagal: " + e.getMessage());
+                        done("Failed: " + e.getMessage());
                     }
                 })
                 .build();
@@ -170,11 +170,11 @@ public class MainActivity extends Activity {
         try {
             saved = saveToGallery(out);
             bar.setProgress(100);
-            status.setText(String.format("Selesai: %.1f MB, tersimpan di Movies/WA Compress.\n"
-                    + "Saat upload status, pastikan tombol HD aktif.", out.length() / 1e6));
+            status.setText(String.format("Done: %.1f MB, saved to Movies/WA Compress.\n"
+                    + "When posting a status, make sure the HD button is on.", out.length() / 1e6));
             share.setEnabled(true);
         } catch (Exception e) {
-            status.setText("Gagal menyimpan: " + e.getMessage());
+            status.setText("Failed to save: " + e.getMessage());
         } finally {
             out.delete();
         }
@@ -186,7 +186,7 @@ public class MainActivity extends Activity {
         v.put(MediaStore.Video.Media.MIME_TYPE, "video/mp4");
         v.put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/WA Compress");
         Uri dst = getContentResolver().insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, v);
-        if (dst == null) throw new IllegalStateException("MediaStore menolak file");
+        if (dst == null) throw new IllegalStateException("MediaStore rejected the file");
         try (OutputStream os = getContentResolver().openOutputStream(dst)) {
             Files.copy(f.toPath(), os);
         } catch (Exception e) {
@@ -196,7 +196,7 @@ public class MainActivity extends Activity {
         return dst;
     }
 
-    /** Sisi terpendek video; Integer.MAX_VALUE kalau tidak terbaca (tetap diperkecil ke 720p). */
+    /** Shortest side of the video; Integer.MAX_VALUE when unreadable (still scaled down to 720p). */
     private int shortSide(Uri src) {
         try (MediaMetadataRetriever r = new MediaMetadataRetriever()) {
             r.setDataSource(this, src);

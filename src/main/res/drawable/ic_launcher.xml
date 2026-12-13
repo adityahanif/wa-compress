@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ikon adaptif: tombol play diapit dua panah yang menekan ke dalam (= kompres video) -->
+<!-- Adaptive icon: play button flanked by two arrows pushing inward (= video compression) -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt">
     <background>
@@ -18,7 +18,7 @@
                 <path
                     android:fillColor="#FFFFFF"
                     android:pathData="M45,41 L45,67 L67,54 Z" />
-                <!-- panah atas & bawah menekan ke tengah -->
+                <!-- top & bottom arrows pushing toward the center -->
                 <path
                     android:strokeColor="#FFFFFF"
                     android:strokeWidth="5"

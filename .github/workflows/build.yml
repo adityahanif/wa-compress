@@ -13,5 +13,5 @@ jobs:
       - run: gradle assembleRelease
       - uses: actions/upload-artifact@v4
         with:
-          name: KompresWA-apk
+          name: WA Compress-apk
           path: build/outputs/apk/release/*.apk
