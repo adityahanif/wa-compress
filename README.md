@@ -44,7 +44,7 @@ The GitHub Actions workflow in `.github/workflows/build.yml` runs the same comma
 | Item | Value |
 | --- | --- |
 | Package / applicationId | `id.compress.wa` |
-| Min / target / compile SDK | 29 / 34 / 35 |
+| Min / target / compile SDK | 29 / 35 / 35 |
 | Video | H.264, ~3 Mbps, 720p short side, 30fps |
 | Audio | AAC |
 | Encoding engine | AndroidX Media3 Transformer 1.6.1 |
