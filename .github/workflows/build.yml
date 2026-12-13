@@ -13,7 +13,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '8.10.2'
-      - run: gradle assembleRelease
+      - name: Build
+        run: |
+          set -o pipefail
+          gradle assembleRelease 2>&1 | tee build.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: build-log
+          path: build.log
       - uses: actions/upload-artifact@v7
         with:
           name: WA Compress-apk
