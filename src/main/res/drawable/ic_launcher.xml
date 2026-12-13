@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon adaptif: tombol play diapit dua panah yang menekan ke dalam (= kompres video) -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <background>
+        <aapt:attr name="android:drawable">
+            <color android:color="#0F766E" />
+        </aapt:attr>
+    </background>
+    <foreground>
+        <aapt:attr name="android:drawable">
+            <vector
+                android:width="108dp"
+                android:height="108dp"
+                android:viewportWidth="108"
+                android:viewportHeight="108">
+                <!-- play -->
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:pathData="M45,41 L45,67 L67,54 Z" />
+                <!-- panah atas & bawah menekan ke tengah -->
+                <path
+                    android:strokeColor="#FFFFFF"
+                    android:strokeWidth="5"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:pathData="M42,26 L54,35 L66,26 M42,82 L54,73 L66,82" />
+            </vector>
+        </aapt:attr>
+    </foreground>
+</adaptive-icon>

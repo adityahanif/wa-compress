@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' version '8.7.3' }
+
+android {
+    namespace 'id.kompres.wa'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'id.kompres.wa'
+        minSdk 29      // Android 10+: simpan ke galeri tanpa izin storage
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig signingConfigs.debug   // biar APK langsung bisa dipasang
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    def media3 = '1.6.1'
+    implementation "androidx.media3:media3-transformer:$media3"
+    implementation "androidx.media3:media3-effect:$media3"
+    implementation "androidx.media3:media3-common:$media3"
+}
