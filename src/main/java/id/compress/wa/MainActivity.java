@@ -40,13 +40,14 @@ import java.util.List;
 
 /**
  * Re-encode the video into a format close to what WhatsApp status compression produces
- * (720p, 30fps, H.264 ~3 Mbps, SDR), so WA no longer has to compress it so hard.
+ * (720p, 30fps, H.264 ~8 Mbps, SDR). WA re-encodes anyway, so we hand it a high-quality 720p source:
+ * at 3 Mbps phone hardware encoders smeared fine texture and motion before WA even saw it.
  */
 public class MainActivity extends Activity {
     private static final int PICK = 1;
     private static final int SHORT_SIDE = 720;
     private static final int FPS = 30;
-    private static final int BITRATE = 3_000_000;
+    private static final int BITRATE = 8_000_000;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final ProgressHolder progress = new ProgressHolder();

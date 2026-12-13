@@ -3,3 +3,7 @@ build/
 local.properties
 *.iml
 .idea/
+
+# Test videos (personal, never commit)
+*.mp4
+*.mov

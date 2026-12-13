@@ -8,7 +8,7 @@ WhatsApp re-compresses every video you upload to a status. That second pass is w
 
 - Scales the short side down to 720p (never upscales)
 - Drops frames to 30fps
-- Encodes H.264 video at ~3 Mbps with AAC audio
+- Encodes H.264 video at ~8 Mbps with AAC audio
 - Tone-maps HDR to SDR, since HDR statuses look washed out in WhatsApp
 - Saves the result to `Movies/WA Compress/` in the gallery
 
@@ -45,7 +45,7 @@ The GitHub Actions workflow in `.github/workflows/build.yml` runs the same comma
 | --- | --- |
 | Package / applicationId | `id.compress.wa` |
 | Min / target / compile SDK | 29 / 35 / 35 |
-| Video | H.264, ~3 Mbps, 720p short side, 30fps |
+| Video | H.264, ~8 Mbps, 720p short side, 30fps |
 | Audio | AAC |
 | Encoding engine | AndroidX Media3 Transformer 1.6.1 |
 
