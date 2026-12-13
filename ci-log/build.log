@@ -1,0 +1,59 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :preBuild UP-TO-DATE
+> Task :preReleaseBuild UP-TO-DATE
+> Task :mergeReleaseJniLibFolders
+> Task :mergeReleaseNativeLibs NO-SOURCE
+> Task :stripReleaseDebugSymbols NO-SOURCE
+> Task :extractReleaseNativeSymbolTables NO-SOURCE
+> Task :mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :checkReleaseDuplicateClasses
+> Task :javaPreCompileRelease
+> Task :generateReleaseResValues
+> Task :checkReleaseAarMetadata
+> Task :mapReleaseSourceSetPaths
+> Task :generateReleaseResources
+> Task :packageReleaseResources
+> Task :createReleaseCompatibleScreenManifests
+> Task :extractDeepLinksRelease
+> Task :parseReleaseLocalResources
+> Task :mergeReleaseResources
+> Task :processReleaseMainManifest
+> Task :processReleaseManifest
+> Task :mergeReleaseArtProfile
+> Task :extractProguardFiles
+> Task :processReleaseJavaRes NO-SOURCE
+> Task :processReleaseManifestForPackage
+> Task :mergeReleaseStartupProfile
+> Task :mergeReleaseShaders
+> Task :compileReleaseShaders NO-SOURCE
+> Task :generateReleaseAssets UP-TO-DATE
+> Task :mergeReleaseAssets
+> Task :compressReleaseAssets
+> Task :extractReleaseVersionControlInfo
+> Task :processReleaseResources
+> Task :collectReleaseDependencies
+> Task :mergeReleaseJavaResource
+
+> Task :compileReleaseJavaWithJavac
+Note: /home/runner/work/wa-compress/wa-compress/src/main/java/id/compress/wa/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :expandReleaseArtProfileWildcards
+> Task :mergeReleaseGeneratedProguardFiles
+> Task :sdkReleaseDependencyData
+> Task :validateSigningRelease
+> Task :convertLinkedResourcesToProtoRelease
+> Task :writeReleaseAppMetadata
+> Task :writeReleaseSigningConfigVersions
+> Task :minifyReleaseWithR8
+> Task :compileReleaseArtProfile
+> Task :shrinkReleaseRes
+> Task :convertShrunkResourcesToBinaryRelease
+> Task :optimizeReleaseResources
+> Task :packageRelease
+> Task :createReleaseApkListingFileRedirect
+> Task :assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797174380935.json
+
+BUILD SUCCESSFUL in 52s
+40 actionable tasks: 40 executed
