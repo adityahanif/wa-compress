@@ -63,7 +63,12 @@ public class MainActivity extends Activity {
         int p = (int) (24 * getResources().getDisplayMetrics().density);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(p, p, p, p);
+        // Android 15 draws edge-to-edge: keep content clear of the status and navigation bars
+        root.setOnApplyWindowInsetsListener((v, in) -> {
+            v.setPadding(p + in.getSystemWindowInsetLeft(), p + in.getSystemWindowInsetTop(),
+                    p + in.getSystemWindowInsetRight(), p + in.getSystemWindowInsetBottom());
+            return in;
+        });
 
         pick = new Button(this);
         pick.setText("Pick video");
@@ -115,7 +120,8 @@ public class MainActivity extends Activity {
 
         List<Effect> fx = new ArrayList<>();
         fx.add(FrameDropEffect.createDefaultFrameDropEffect(FPS));
-        if (shortSide(src) > SHORT_SIDE) fx.add(Presentation.createForShortSide(SHORT_SIDE)); // never upscale
+        int height = targetHeight(src);
+        if (height > 0) fx.add(Presentation.createForHeight(height)); // keeps aspect ratio
 
         EditedMediaItem item = new EditedMediaItem.Builder(MediaItem.fromUri(src))
                 .setEffects(new Effects(Collections.emptyList(), fx))
@@ -196,15 +202,21 @@ public class MainActivity extends Activity {
         return dst;
     }
 
-    /** Shortest side of the video; Integer.MAX_VALUE when unreadable (still scaled down to 720p). */
-    private int shortSide(Uri src) {
+    /**
+     * Output height that makes the shortest side 720 (portrait or landscape, rotation included);
+     * 0 = leave the size alone (already small enough, or unreadable). Never upscales.
+     */
+    private int targetHeight(Uri src) {
         try (MediaMetadataRetriever r = new MediaMetadataRetriever()) {
             r.setDataSource(this, src);
             int w = Integer.parseInt(r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH));
             int h = Integer.parseInt(r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT));
-            return Math.min(w, h);
+            String rot = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION);
+            if (rot != null && Integer.parseInt(rot) % 180 != 0) { int t = w; w = h; h = t; }
+            if (Math.min(w, h) <= SHORT_SIDE) return 0;
+            return h <= w ? SHORT_SIDE : Math.round(SHORT_SIDE * (float) h / w / 2) * 2; // even
         } catch (Exception e) {
-            return Integer.MAX_VALUE;
+            return 0;
         }
     }
 
